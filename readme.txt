@@ -56,9 +56,10 @@ NOTES:
 ------------------------------------------------------------
 CREDITS & ATTRIBUTION:
 ------------------------------------------------------------
-Developed by: [Saksbyam Bhattarai]
+Developed by: [Sakshyam Bhattarai]
 Purpose : ON demand 
 Date: December 2025
 
 This tool was created to help students manage educational 
+
 content efficiently. Please use responsibly.
