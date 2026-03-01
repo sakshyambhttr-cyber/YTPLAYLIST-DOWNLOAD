@@ -12,13 +12,25 @@ def download_youtube_playlist(playlist_url, save_path):
         
         for video in pl.videos:
             try:
-                print(f"Starting download: {video.title}")
-                # Filter for progressive streams to get video + audio in one file
+                # 1. Get the stream object first
                 stream = video.streams.get_highest_resolution()
+                
+                # 2. Define the expected filename
+                # default_filename handles characters that are invalid in file systems
+                file_name = stream.default_filename
+                full_path = os.path.join(save_path, file_name)
+
+                # 3. Check if file already exists
+                if os.path.exists(full_path):
+                    print(f"Skipping: '{video.title}' already exists.")
+                    continue
+
+                print(f"Starting download: {video.title}")
                 stream.download(output_path=save_path)
                 print(f"Successfully downloaded: {video.title}")
+                
             except Exception as e:
-                print(f"Error downloading {video.title}: {e}")
+                print(f"Error processing {video.title}: {e}")
 
         print("\n--- All downloads finished! ---")
 
@@ -26,7 +38,7 @@ def download_youtube_playlist(playlist_url, save_path):
         print(f"Failed to load playlist: {e}")
 
 # --- CONFIGURATION ---
-URL = "https://youtube.com/playlist?list=PLALyr3pNSR_aId2hp5vex_nnDA_x_1r1Y&si=jFvu2m5hlC1yZ8uk"
+URL = "https://youtube.com/playlist?list=PLpy-jTYSxgTZK8xEwZYuAoVRltlbu_uan&si=D0_jwPqTpnZ0aT8e"
 FOLDER = "./downloads"
 
 if __name__ == "__main__":
